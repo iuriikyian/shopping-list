@@ -1,0 +1,85 @@
+{
+  "configVersion": 1,
+  "timestamp": 1798396064031,
+  "index": "/shopping-list/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/shopping-list/chunk-38Eu-Kl6.js",
+        "/shopping-list/chunk-BM_ubbNc.js",
+        "/shopping-list/chunk-BVI_0mK6.js",
+        "/shopping-list/chunk-Bz-mk6SQ.js",
+        "/shopping-list/chunk-DU13YUht.js",
+        "/shopping-list/chunk-FvC7XAna.js",
+        "/shopping-list/chunk-N_UMsQrK.js",
+        "/shopping-list/favicon.ico",
+        "/shopping-list/favicon.svg",
+        "/shopping-list/index.html",
+        "/shopping-list/main-PBU4LSAA.js",
+        "/shopping-list/manifest.webmanifest",
+        "/shopping-list/styles-YD65WMPI.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "icons",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/shopping-list/icons/apple-touch-icon.png",
+        "/shopping-list/icons/icon-192.png",
+        "/shopping-list/icons/icon-512.png",
+        "/shopping-list/icons/icon-maskable-512.png"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/shopping-list/chunk-38Eu-Kl6.js": "e73380823577fe0986d819eb0ebfbcdde7eecb66",
+    "/shopping-list/chunk-BM_ubbNc.js": "a52138e0a070aa19991b092c142c6b4d76dd8b86",
+    "/shopping-list/chunk-BVI_0mK6.js": "6b2e2e8574d5955310073d0a945e304632e3cd64",
+    "/shopping-list/chunk-Bz-mk6SQ.js": "7b18a20192284bd29f3bd41a716c21eb5187ba26",
+    "/shopping-list/chunk-DU13YUht.js": "82ee3ea3a2f5d2057f0462b12e228944be65a9eb",
+    "/shopping-list/chunk-FvC7XAna.js": "7468402fcc2bff650ab07dba93f4f4b18228491b",
+    "/shopping-list/chunk-N_UMsQrK.js": "5f13b0335572e0136eaea80916ea4869c893570c",
+    "/shopping-list/favicon.ico": "dab3b9e82a5b69bbfa7d62f434df5e7605e1fca0",
+    "/shopping-list/favicon.svg": "ea612f2ee2619473f4060da6b2ac74e122c9d3f4",
+    "/shopping-list/icons/apple-touch-icon.png": "454d2d15d59e3457b12c389a62936cfab92b0836",
+    "/shopping-list/icons/icon-192.png": "698ab5c11eb156d622c2b33ff1973c9c36980ce8",
+    "/shopping-list/icons/icon-512.png": "71801d2ffab2db46120a2cfcfbeb9b8807fb8587",
+    "/shopping-list/icons/icon-maskable-512.png": "454175264f7d2ada375f75f445f444d6b82bff24",
+    "/shopping-list/index.html": "7e39925993ad4bf7c45c4aa654bcb0fccc2ba6a9",
+    "/shopping-list/main-PBU4LSAA.js": "7d810a51f6f4eb0a871710296bed3b1df186446f",
+    "/shopping-list/manifest.webmanifest": "729bb99f4db9e5a9cbd7c553922fd70b22767389",
+    "/shopping-list/styles-YD65WMPI.css": "b851fa6f066d843a23c57012dadc843430972132"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
