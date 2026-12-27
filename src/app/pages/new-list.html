@@ -1,0 +1,55 @@
+<div class="page-head"><h1>New list</h1></div>
+
+<form class="stack" (ngSubmit)="create()">
+  <label class="field">
+    Name
+    <input
+      name="name"
+      autocomplete="off"
+      [placeholder]="defaultName()"
+      [ngModel]="name()"
+      (ngModelChange)="name.set($event)"
+    />
+  </label>
+
+  <label class="field">
+    Start from
+    <select name="source" [ngModel]="source()" (ngModelChange)="source.set($event)">
+      <option value="">Empty list</option>
+      @if (templates().length) {
+        <optgroup label="Templates">
+          @for (template of templates(); track template.id) {
+            <option [value]="'template:' + template.id">{{ template.name }}</option>
+          }
+        </optgroup>
+      }
+      @if (lists().length) {
+        <optgroup label="Existing lists">
+          @for (list of lists(); track list.id) {
+            <option [value]="'list:' + list.id">
+              {{ list.name }} ({{ list.createdAt | date: 'mediumDate' }})
+            </option>
+          }
+        </optgroup>
+      }
+    </select>
+  </label>
+
+  @if (items().length) {
+    <div>
+      <p class="muted">Items to copy</p>
+      <ul class="preview">
+        @for (item of items(); track $index) {
+          <li>
+            {{ item.name }} <span class="muted">{{ item.quantity }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="actions">
+    <button type="submit" class="button primary">Create list</button>
+    <a class="button" routerLink="/">Cancel</a>
+  </div>
+</form>

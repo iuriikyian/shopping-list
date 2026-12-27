@@ -1,0 +1,22 @@
+<div class="page-head">
+  <h1>Latest lists</h1>
+  <a class="button" routerLink="/import">Import</a>
+  <a class="button primary" routerLink="/lists/new">New list</a>
+</div>
+
+@if (latestLists().length) {
+  <app-list-links [lists]="latestLists()" />
+  <p><a routerLink="/lists">All lists</a></p>
+} @else {
+  <p class="empty">No shopping lists yet. Create one to get started.</p>
+}
+
+<section>
+  <h2>Recently used templates</h2>
+  @if (latestTemplates().length) {
+    <app-template-links [templates]="latestTemplates()" />
+    <p><a routerLink="/templates">All templates</a></p>
+  } @else {
+    <p class="empty">No templates yet. Open a list and choose “Save as template”.</p>
+  }
+</section>

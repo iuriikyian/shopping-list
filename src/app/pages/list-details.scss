@@ -1,0 +1,53 @@
+.title-input {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  margin-left: -0.5rem;
+  border-color: transparent;
+  background: transparent;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.inline-input {
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.title-input:hover,
+.inline-input:hover {
+  border-color: var(--border);
+}
+
+.item {
+  gap: 0.5rem;
+
+  .name {
+    flex: 1;
+  }
+
+  .quantity {
+    width: 6rem;
+  }
+
+  &.marked .inline-input {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+}
+
+.add-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+
+  input {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  .quantity {
+    flex: 0 1 9rem;
+  }
+}

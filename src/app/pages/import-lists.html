@@ -1,0 +1,73 @@
+<div class="page-head"><h1>Import</h1></div>
+
+<form class="stack" (ngSubmit)="import()">
+  <div class="actions">
+    <button type="button" class="button" (click)="paste()">Paste from clipboard</button>
+    <button type="button" class="button" (click)="file.click()">Open text file</button>
+    <input
+      #file
+      type="file"
+      accept=".txt,text/plain"
+      aria-label="Text file"
+      hidden
+      (change)="openFile(file)"
+    />
+  </div>
+  @if (readError()) {
+    <p class="error" role="alert">{{ readError() }}</p>
+  }
+
+  <label class="field">
+    Exported text
+    <textarea
+      name="text"
+      rows="8"
+      placeholder="=== SHOPPING LIST: Weekly shop ===
+2 l | Milk
+Bread
+=== END OF LIST ==="
+      [ngModel]="text()"
+      (ngModelChange)="setText($event)"
+    ></textarea>
+  </label>
+
+  <label class="field">
+    Import into
+    <select name="target" [ngModel]="target()" (ngModelChange)="target.set($event)">
+      <option value="">New list</option>
+      @if (lists().length) {
+        <optgroup label="Add to existing list">
+          @for (list of lists(); track list.id) {
+            <option [value]="list.id">
+              {{ list.name }} ({{ list.createdAt | date: 'mediumDate' }})
+            </option>
+          }
+        </optgroup>
+      }
+    </select>
+  </label>
+
+  @if (problem()) {
+    <p class="error" role="alert">{{ problem() }}</p>
+  } @else {
+    @for (list of found(); track $index) {
+      <div>
+        <strong>{{ list.name || defaultName }}</strong>
+        <ul class="preview">
+          @for (item of list.items; track $index) {
+            <li>
+              {{ item.name }} <span class="muted">{{ item.quantity }}</span>
+            </li>
+          } @empty {
+            <li class="muted">No items</li>
+          }
+        </ul>
+      </div>
+    }
+  }
+
+  <div class="actions">
+    <button type="submit" class="button primary" [disabled]="!canImport()">Import</button>
+    <a class="button" [routerLink]="target() ? ['/lists', target()] : '/'">Cancel</a>
+  </div>
+</form>

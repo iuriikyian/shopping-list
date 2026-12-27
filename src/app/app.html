@@ -1,0 +1,27 @@
+<header>
+  <nav aria-label="Main">
+    <a class="brand" routerLink="/">Shopping lists</a>
+    <a
+      routerLink="/lists"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >All lists</a
+    >
+    <a routerLink="/templates" routerLinkActive="active" ariaCurrentWhenActive="page">Templates</a>
+  </nav>
+</header>
+<main>
+  @if (saveFailed()) {
+    <p class="error" role="alert">
+      Your last change could not be saved in this browser and will be lost when you close the page.
+    </p>
+  }
+  @if (updateReady()) {
+    <p class="notice" role="status">
+      A new version is available.
+      <button type="button" class="button" (click)="reload()">Reload</button>
+    </p>
+  }
+  <router-outlet />
+</main>

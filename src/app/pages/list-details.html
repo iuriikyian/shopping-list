@@ -1,0 +1,102 @@
+@if (list(); as list) {
+  <h1 class="visually-hidden">{{ list.name }}</h1>
+  <input
+    #title
+    class="title-input"
+    aria-label="List name"
+    autocomplete="off"
+    [value]="list.name"
+    (change)="rename(list, title)"
+  />
+  <p class="muted">
+    Created {{ list.createdAt | date: 'mediumDate' }} · {{ markedCount() }} of
+    {{ list.items.length }} done
+  </p>
+
+  @if (list.items.length) {
+    <ul class="rows">
+      @for (item of list.items; track item.id) {
+        <li class="row item" [class.marked]="item.marked">
+          <input
+            #check
+            type="checkbox"
+            [attr.aria-label]="'Mark ' + item.name"
+            [checked]="item.marked"
+            (change)="setMarked(item, check.checked)"
+          />
+          <input
+            #itemName
+            class="inline-input name"
+            aria-label="Item name"
+            autocomplete="off"
+            [value]="item.name"
+            (change)="renameItem(item, itemName)"
+          />
+          <input
+            #quantity
+            class="inline-input quantity"
+            [attr.aria-label]="'Count or volume of ' + item.name"
+            autocomplete="off"
+            placeholder="Qty"
+            [value]="item.quantity"
+            (change)="setQuantity(item, quantity.value)"
+          />
+          <button
+            type="button"
+            class="button danger"
+            [attr.aria-label]="'Remove ' + item.name"
+            (click)="removeItem(item)"
+          >
+            ✕
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">This list is empty. Add the first item below.</p>
+  }
+
+  <form class="add-item" (submit)="addItem($event, newName, newQuantity)">
+    <input
+      #newName
+      name="name"
+      aria-label="New item name"
+      placeholder="Add an item"
+      autocomplete="off"
+    />
+    <input
+      #newQuantity
+      name="quantity"
+      class="quantity"
+      aria-label="New item count or volume"
+      placeholder="Count / volume"
+      autocomplete="off"
+    />
+    <button type="submit" class="button primary">Add</button>
+  </form>
+
+  <div class="actions">
+    <button type="button" class="button" (click)="saveAsTemplate()">Save as template</button>
+    <a class="button" routerLink="/lists/new" [queryParams]="{ from: list.id }">Copy to new list</a>
+    <button type="button" class="button" (click)="copyText(list)">Copy as text</button>
+    <button type="button" class="button" (click)="exportText(list)">Export to text file</button>
+    <a class="button" routerLink="/import" [queryParams]="{ into: list.id }">Import items</a>
+    <button type="button" class="button danger" (click)="deleteList(list)">Delete list</button>
+  </div>
+  <p role="status">
+    @switch (status()) {
+      @case ('templateSaved') {
+        Template saved. <a routerLink="/templates">View templates</a>
+      }
+      @case ('copied') {
+        List copied to the clipboard.
+      }
+      @case ('copyFailed') {
+        The browser did not allow copying. Use “Export to text file” instead.
+      }
+    }
+  </p>
+} @else {
+  <div class="page-head"><h1>List not found</h1></div>
+  <p>It may have been deleted. <a routerLink="/lists">See all lists</a></p>
+}
