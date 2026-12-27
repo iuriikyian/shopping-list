@@ -1,5 +1,15 @@
+/* Same height and title basis in both modes, so that the mode switch stays in place. */
+.page-head {
+  min-height: 3.5rem;
+}
+
+.page-head h1:not(.visually-hidden),
 .title-input {
-  width: 100%;
+  flex: 1 1 7rem;
+}
+
+.title-input {
+  min-width: 0;
   padding: 0.25rem 0.5rem;
   margin-left: -0.5rem;
   border-color: transparent;
@@ -31,6 +41,53 @@
   }
 
   &.marked .inline-input {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+}
+
+.modes {
+  display: flex;
+
+  .button:first-child {
+    border-radius: 0.375rem 0 0 0.375rem;
+  }
+
+  .button:last-child {
+    margin-left: -1px;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  [aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.to-buy h2 {
+  margin-top: 1.5rem;
+}
+
+li + li .shopping-item {
+  border-top: 1px solid var(--border);
+}
+
+.shopping-item {
+  padding-block: 0.875rem;
+  cursor: pointer;
+
+  .name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quantity {
+    max-width: 40%;
+    color: var(--muted);
+  }
+
+  &.marked {
     color: var(--muted);
     text-decoration: line-through;
   }

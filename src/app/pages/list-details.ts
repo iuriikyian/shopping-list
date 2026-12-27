@@ -1,32 +1,50 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ShoppingItem, ShoppingList } from '../data/models';
 import { downloadText, listToText, textFileName } from '../data/plain-text';
 import { ShoppingStore } from '../data/shopping-store';
 
 @Component({
   selector: 'app-list-details',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink],
   templateUrl: './list-details.html',
   styleUrl: './list-details.scss',
 })
 export class ListDetails {
   private readonly store = inject(ShoppingStore);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   /** List id from the route. */
   readonly id = input.required<string>();
+  /** "shopping" in the query string turns on shopping mode; anything else is edit mode. */
+  readonly mode = input<string>();
 
   protected readonly list = computed(() => this.store.findList(this.id()));
-  protected readonly markedCount = computed(
-    () => this.list()?.items.filter((item) => item.marked).length ?? 0,
+  protected readonly shopping = computed(() => this.mode() === 'shopping');
+  /** The list split for shopping mode. Only a view: the stored order does not change. */
+  protected readonly unmarkedItems = computed(
+    () => this.list()?.items.filter((item) => !item.marked) ?? [],
+  );
+  protected readonly markedItems = computed(
+    () => this.list()?.items.filter((item) => item.marked) ?? [],
   );
 
   /** Outcome of the last action, shown below the buttons. */
   protected readonly status = signal<'templateSaved' | 'copied' | 'copyFailed' | undefined>(
     undefined,
   );
+
+  protected setMode(mode: 'shopping' | null): void {
+    this.status.set(undefined);
+    // Kept in the URL, so that a reload while shopping stays in the same mode.
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { mode },
+      replaceUrl: true,
+    });
+  }
 
   protected addItem(event: Event, name: HTMLInputElement, quantity: HTMLInputElement): void {
     event.preventDefault();

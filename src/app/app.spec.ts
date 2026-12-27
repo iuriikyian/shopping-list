@@ -100,6 +100,45 @@ describe('App', () => {
     expect(store.findList(id)!.items).toEqual([]);
   });
 
+  it('should split items by mark in shopping mode without changing the list', async () => {
+    const { id } = store.createList('Weekly', [
+      { name: 'Milk', quantity: '2 l' },
+      { name: 'Bread', quantity: '' },
+    ]);
+    const names = (section: string) =>
+      [...page.querySelectorAll(`${section} .name`)].map((e) => e.textContent);
+    await open(`/lists/${id}`);
+    [...page.querySelectorAll<HTMLButtonElement>('.modes button')]
+      .find((button) => button.textContent!.trim() === 'Shopping')!
+      .click();
+    await settle();
+    expect(router.url).toBe(`/lists/${id}?mode=shopping`);
+    expect(names('.to-buy')).toEqual(['Milk', 'Bread']);
+    expect(page.querySelector('.checked')).toBeNull();
+
+    page.querySelector<HTMLInputElement>('.to-buy input')!.click();
+    await settle();
+    expect(names('.to-buy')).toEqual(['Bread']);
+    expect(names('.checked')).toEqual(['Milk']);
+    expect(store.findList(id)!.items).toMatchObject([
+      { name: 'Milk', marked: true },
+      { name: 'Bread', marked: false },
+    ]);
+
+    page.querySelector<HTMLInputElement>('.checked input')!.click();
+    await settle();
+    expect(names('.to-buy')).toEqual(['Milk', 'Bread']);
+  });
+
+  it('should offer nothing but checkboxes and the mode switch in shopping mode', async () => {
+    const { id } = store.createList('Weekly', [{ name: 'Milk', quantity: '' }]);
+    await open(`/lists/${id}?mode=shopping`);
+    expect(
+      page.querySelectorAll('main input:not([type=checkbox]), main form, main a'),
+    ).toHaveLength(0);
+    expect(page.querySelectorAll('main button')).toHaveLength(2);
+  });
+
   const paste = async (text: string) => {
     const field = page.querySelector('textarea')!;
     field.value = text;

@@ -18,6 +18,8 @@ The information is kept in local storage and can be exported as plain text, to a
 
 Home page containes latest N shopping lists, list of all awailable can be opened on a separate page. A the bottom the list of latest M used shopping list templates. User can create shopping list from scratch or use a template. From existing shopping list can be created template.
 
+A shopping list opens in edit mode and can be switched to shopping mode (`?mode=shopping`). Shopping mode shows unmarked items at the top and marked items in a second list below. It is only a view: the stored order does not change, and only the marks can be changed there.
+
 ## Technology
 
 ## Environment
